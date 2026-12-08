@@ -28,6 +28,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -394,6 +398,7 @@ input[type='email'],
 input[type='tel'],
 input[type='date'],
 input[type='time'],
+select,
 textarea {
   width: 100%;
   font-family: var(--font-sans);
@@ -407,6 +412,7 @@ textarea {
 }
 
 input:focus,
+select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--border-focus);
@@ -414,9 +420,16 @@ textarea:focus {
 }
 
 input.invalid,
+select.invalid,
 textarea.invalid {
   border-color: var(--error-color);
   background: var(--error-bg);
+}
+
+.date-select-group {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 10px;
 }
 
 textarea {

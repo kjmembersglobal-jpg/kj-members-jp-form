@@ -90,8 +90,19 @@
         </div>
 
         <div class="form-group">
-          <label for="birthDate">生年月日 <span class="badge-required">必須</span></label>
-          <input type="date" id="birthDate" name="birthDate" required max="2010-12-31" min="1940-01-01" />
+          <label for="birthYear">生年月日 <span class="badge-required">必須</span></label>
+          <div class="date-select-group" id="birthDateGroup">
+            <select id="birthYear" aria-label="生年（年）">
+              <option value="">年を選択</option>
+            </select>
+            <select id="birthMonth" aria-label="生月（月）">
+              <option value="">月を選択</option>
+            </select>
+            <select id="birthDay" aria-label="生日（日）">
+              <option value="">日を選択</option>
+            </select>
+          </div>
+          <input type="hidden" id="birthDate" name="birthDate" required />
           <p class="error-msg" data-error-for="birthDate"></p>
         </div>
 
