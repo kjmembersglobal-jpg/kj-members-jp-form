@@ -386,6 +386,7 @@ body {
 
 input[type='text'],
 input[type='email'],
+input[type='url'],
 input[type='tel'],
 input[type='date'],
 input[type='time'],
@@ -419,7 +420,7 @@ textarea.invalid {
 
 .date-select-group {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 10px;
 }
 

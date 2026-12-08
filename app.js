@@ -1,7 +1,6 @@
 (() => {
   const TOTAL_STEPS = 5;
-  const DRAFT_KEY = 'kj_members_jp_consultation_draft_v1';
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const DRAFT_KEY = 'kj_members_jp_consultation_draft_v2';
 
   let currentStep = 1;
 
@@ -23,7 +22,6 @@
 
   const birthYearEl = document.getElementById('birthYear');
   const birthMonthEl = document.getElementById('birthMonth');
-  const birthDayEl = document.getElementById('birthDay');
   const birthDateEl = document.getElementById('birthDate');
 
   function initBirthDateSelects() {
@@ -40,13 +38,9 @@
       opt.textContent = `${m}月`;
       birthMonthEl.appendChild(opt);
     }
-    updateBirthDays();
 
-    [birthYearEl, birthMonthEl, birthDayEl].forEach((sel) => {
+    [birthYearEl, birthMonthEl].forEach((sel) => {
       sel.addEventListener('change', () => {
-        if (sel === birthYearEl || sel === birthMonthEl) {
-          updateBirthDays();
-        }
         syncBirthDateValue();
         clearError('birthDate');
         saveDraft();
@@ -54,29 +48,10 @@
     });
   }
 
-  function updateBirthDays() {
-    const prevDay = birthDayEl.value;
-    const year = Number(birthYearEl.value) || 2000;
-    const month = Number(birthMonthEl.value) || 1;
-    const maxDay = new Date(year, month, 0).getDate();
-
-    birthDayEl.innerHTML = '<option value="">日を選択</option>';
-    for (let d = 1; d <= maxDay; d += 1) {
-      const opt = document.createElement('option');
-      opt.value = String(d).padStart(2, '0');
-      opt.textContent = `${d}日`;
-      birthDayEl.appendChild(opt);
-    }
-    if (prevDay && Number(prevDay) <= maxDay) {
-      birthDayEl.value = prevDay;
-    }
-  }
-
   function syncBirthDateValue() {
     const y = birthYearEl.value;
     const m = birthMonthEl.value;
-    const d = birthDayEl.value;
-    birthDateEl.value = y && m && d ? `${y}-${m}-${d}` : '';
+    birthDateEl.value = y && m ? `${y}-${m}` : '';
   }
 
   function setMinDates() {
@@ -114,7 +89,7 @@
     const errEl = document.querySelector(`[data-error-for="${name}"]`);
     if (errEl) errEl.textContent = '';
     if (name === 'birthDate') {
-      [birthYearEl, birthMonthEl, birthDayEl].forEach((el) => el.classList.remove('invalid'));
+      [birthYearEl, birthMonthEl].forEach((el) => el.classList.remove('invalid'));
       return;
     }
     const input = form.elements[name];
@@ -127,7 +102,7 @@
     const errEl = document.querySelector(`[data-error-for="${name}"]`);
     if (errEl) errEl.textContent = message;
     if (name === 'birthDate') {
-      [birthYearEl, birthMonthEl, birthDayEl].forEach((el) => {
+      [birthYearEl, birthMonthEl].forEach((el) => {
         if (!el.value) el.classList.add('invalid');
       });
       return;
@@ -154,14 +129,14 @@
         isValid = false;
         showError(
           input.name,
-          input.name === 'birthDate' ? '年・月・日をすべて選択してください。' : '必須項目です。ご入力ください。'
+          input.name === 'birthDate' ? '年・月をすべて選択してください。' : '必須項目です。ご入力ください。'
         );
         if (!firstInvalidEl) {
           firstInvalidEl = input.name === 'birthDate' ? birthYearEl : input;
         }
-      } else if (input.type === 'email' && !EMAIL_REGEX.test(val)) {
+      } else if (input.type === 'url' && !/^https?:\/\/.+/i.test(val)) {
         isValid = false;
-        showError(input.name, '正しいメールアドレスをご入力ください。');
+        showError(input.name, '正しいURL（https://〜）をご入力ください。');
         if (!firstInvalidEl) firstInvalidEl = input;
       }
     });
@@ -252,12 +227,10 @@
           field.checked = Boolean(val);
         } else {
           field.value = val;
-          if (key === 'birthDate' && typeof val === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
-            const [y, m, d] = val.split('-');
+          if (key === 'birthDate' && typeof val === 'string' && /^\d{4}-\d{2}/.test(val)) {
+            const [y, m] = val.split('-');
             birthYearEl.value = y;
             birthMonthEl.value = m;
-            updateBirthDays();
-            birthDayEl.value = d;
           }
         }
       });

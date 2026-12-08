@@ -77,28 +77,27 @@
         </div>
 
         <div class="form-group">
-          <label for="fullName">お名前（フルネーム） <span class="badge-required">必須</span></label>
-          <input type="text" id="fullName" name="fullName" placeholder="例：山田 花子" required autocomplete="name" />
-          <p class="error-msg" data-error-for="fullName"></p>
+          <label for="lastName">お名前（姓のみ） <span class="badge-required">必須</span></label>
+          <p class="help-text">下の名前（名）はご入力不要です。</p>
+          <input type="text" id="lastName" name="lastName" placeholder="例：山田" required autocomplete="family-name" />
+          <p class="error-msg" data-error-for="lastName"></p>
         </div>
 
         <div class="form-group">
-          <label for="furigana">お名前（フリガナ） <span class="badge-required">必須</span></label>
-          <input type="text" id="furigana" name="furigana" placeholder="例：ヤマダ ハナコ" required />
-          <p class="error-msg" data-error-for="furigana"></p>
+          <label for="lastNameFurigana">お名前（姓・フリガナ） <span class="badge-required">必須</span></label>
+          <input type="text" id="lastNameFurigana" name="lastNameFurigana" placeholder="例：ヤマダ" required />
+          <p class="error-msg" data-error-for="lastNameFurigana"></p>
         </div>
 
         <div class="form-group">
-          <label for="birthYear">生年月日 <span class="badge-required">必須</span></label>
+          <label for="birthYear">生年月（年月まで） <span class="badge-required">必須</span></label>
+          <p class="help-text">お日にちのご入力は不要です。</p>
           <div class="date-select-group" id="birthDateGroup">
             <select id="birthYear" aria-label="生年（年）">
               <option value="">年を選択</option>
             </select>
             <select id="birthMonth" aria-label="生月（月）">
               <option value="">月を選択</option>
-            </select>
-            <select id="birthDay" aria-label="生日（日）">
-              <option value="">日を選択</option>
             </select>
           </div>
           <input type="hidden" id="birthDate" name="birthDate" required />
@@ -118,22 +117,10 @@
         </div>
 
         <div class="form-group">
-          <label for="email">メールアドレス <span class="badge-required">必須</span></label>
-          <p class="help-text">正しいメールアドレスをご入力ください。</p>
-          <input type="email" id="email" name="email" placeholder="example@email.com" required autocomplete="email" />
-          <p class="error-msg" data-error-for="email"></p>
-        </div>
-
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="lineId">LINE ID <span class="badge-optional">任意</span></label>
-            <input type="text" id="lineId" name="lineId" placeholder="例：hanako_123" />
-          </div>
-
-          <div class="form-group">
-            <label for="phone">お電話番号 <span class="badge-optional">任意</span></label>
-            <input type="tel" id="phone" name="phone" placeholder="例：090-1234-5678" autocomplete="tel" />
-          </div>
+          <label for="lineLink">LINEリンク（友だち追加URL） <span class="badge-required">必須</span></label>
+          <p class="help-text">ご連絡はLINEにて差し上げます。（LINE「ホーム」＞「友だち追加」＞「マイQRコード」＞「リンクをコピー」で取得できます）</p>
+          <input type="url" id="lineLink" name="lineLink" placeholder="例：https://line.me/ti/p/xxxxxxxxxx" required />
+          <p class="error-msg" data-error-for="lineLink"></p>
         </div>
       </div>
 
@@ -238,12 +225,6 @@
         </div>
 
         <div class="form-group">
-          <label for="agencyName">現在または過去に利用された結婚相談所名 <span class="badge-optional">任意</span></label>
-          <p class="help-text">差し支えなければご記入ください。</p>
-          <input type="text" id="agencyName" name="agencyName" placeholder="例：〇〇結婚相談所" />
-        </div>
-
-        <div class="form-group">
           <label for="interestReason">韓国人男性との結婚に興味を持ったきっかけを教えてください。 <span class="badge-optional">任意</span></label>
           <textarea id="interestReason" name="interestReason" rows="4" placeholder="例：韓国旅行や文化を通じて、誠実で家族思いなところに魅力を感じたため など"></textarea>
         </div>
@@ -309,7 +290,7 @@
           <div class="radio-list" data-required-radio="consultationMethod">
             <label class="choice-card"><input type="radio" name="consultationMethod" value="Zoom（オンライン相談）" required /><span>Zoom（オンライン相談）</span></label>
             <label class="choice-card"><input type="radio" name="consultationMethod" value="LINE通話" /><span>LINE通話</span></label>
-            <label class="choice-card"><input type="radio" name="consultationMethod" value="LINE・メールでの相談" /><span>LINE・メールでの相談</span></label>
+            <label class="choice-card"><input type="radio" name="consultationMethod" value="LINEでの相談（メッセージ）" /><span>LINEでの相談（メッセージ）</span></label>
           </div>
           <p class="error-msg" data-error-for="consultationMethod"></p>
         </div>
@@ -364,16 +345,6 @@
         </div>
 
         <div class="form-group">
-          <label class="group-label">ご希望の連絡方法を教えてください。 <span class="badge-required">必須</span></label>
-          <div class="radio-list" data-required-radio="contactMethod">
-            <label class="choice-card"><input type="radio" name="contactMethod" value="メール" required /><span>メール</span></label>
-            <label class="choice-card"><input type="radio" name="contactMethod" value="LINE" /><span>LINE</span></label>
-            <label class="choice-card"><input type="radio" name="contactMethod" value="電話" /><span>電話</span></label>
-          </div>
-          <p class="error-msg" data-error-for="contactMethod"></p>
-        </div>
-
-        <div class="form-group">
           <label class="group-label">KJ MEMBERSをどちらでお知りになりましたか？ <span class="badge-required">必須</span></label>
           <div class="radio-list two-col" data-required-radio="referralSource">
             <label class="choice-card"><input type="radio" name="referralSource" value="Instagram" required /><span>Instagram</span></label>
@@ -411,7 +382,7 @@
             ご入力いただいた個人情報は、相談予約の受付、ご本人へのご連絡、婚活サービスに関するご案内およびご相談への対応のために利用いたします。</p>
 
             <p><strong>【取得する個人情報】</strong><br />
-            氏名、生年月日、居住地域、職業、連絡先、婚姻状況、結婚に関するご希望および本フォームにご入力いただいた情報。</p>
+            お名前（姓）、生年月、居住地域、ご職業、LINEリンク、婚姻状況、結婚に関するご希望および本フォームにご入力いただいた情報。</p>
 
             <p><strong>【個人情報の管理】</strong><br />
             取得した個人情報は、韓国に所在するKJ MEMBERSが管理いたします。</p>
