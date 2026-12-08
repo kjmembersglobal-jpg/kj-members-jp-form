@@ -1,9 +1,9 @@
 const REQUIRED_FIELDS = [
-  'fullName',
-  'furigana',
+  'lastName',
+  'lastNameFurigana',
   'birthDate',
   'location',
-  'email',
+  'lineLink',
   'maritalStatus',
   'marriageIntent',
   'marriageTimeline',
@@ -14,12 +14,9 @@ const REQUIRED_FIELDS = [
   'consultationMethod',
   'prefDate1',
   'prefTime1',
-  'contactMethod',
   'referralSource',
   'privacyConsent',
 ];
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -59,10 +56,10 @@ export default async function handler(req, res) {
     }
   }
 
-  if (!EMAIL_REGEX.test(String(body.email).trim())) {
+  if (!/^https?:\/\/.+/i.test(String(body.lineLink).trim())) {
     return res.status(400).json({
       ok: false,
-      error: '正しいメールアドレスをご入力ください。',
+      error: '正しいLINEリンク（https://〜）をご入力ください。',
     });
   }
 
